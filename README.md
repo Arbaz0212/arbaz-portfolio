@@ -1,32 +1,53 @@
-# React + TypeScript + Vite
+# Allabakash Arbaz — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio for Allabakash Arbaz, a Generative AI engineer building LLM
+agents, RAG pipelines and production AI platforms. The site is a single-page
+experience with an animated intro gate, a Three.js hero, and recruiter-focused
+project, experience and contact sections.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript
+- Vite 8
+- Tailwind CSS v4
+- Framer Motion + Lenis smooth scrolling
+- Three.js via `@react-three/fiber` and `drei`
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Click-to-enter intro with keyboard support
+- Animated 3D hero with reduced-motion fallbacks
+- Project case studies: Anantha Kavach (police election-duty monitoring),
+  AI Career Copilot (live AI SaaS) and a GenAI support agent
+- Six clickable certification PDFs
+- Downloadable one-page résumé
+- Responsive layout with scroll progress, custom cursor and animated background
 
-## Expanding the Oxlint configuration
+## Getting started
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The dev server runs at `http://localhost:5173`.
+
+## Scripts
+
+| Command           | Description                       |
+| ----------------- | --------------------------------- |
+| `npm run dev`     | Start the Vite dev server         |
+| `npm run build`   | Type-check and build for production |
+| `npm run preview` | Preview the production build      |
+| `npm run lint`    | Run Oxlint                        |
+
+## Deployment
+
+Deployed on Vercel. Vercel detects Vite automatically; use `npm run build` as
+the build command and `dist` as the output directory.
+
+## Contact
+
+- Email: arbazayaan26@gmail.com
+- GitHub: [github.com/Arbaz0212](https://github.com/Arbaz0212)
+- LinkedIn: [linkedin.com/in/allabakasharbaz](https://linkedin.com/in/allabakasharbaz)
