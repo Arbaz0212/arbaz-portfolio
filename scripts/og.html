@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OG card — Allabakash Arbaz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Sora:wght@700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 56px 64px 48px;
+        background: #030408;
+        color: #e2e8f0;
+        font-family: "Inter", "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .glow {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(90px);
+        pointer-events: none;
+      }
+      .glow-a {
+        width: 460px;
+        height: 460px;
+        top: -140px;
+        right: 120px;
+        background: rgba(99, 102, 241, 0.32);
+      }
+      .glow-b {
+        width: 380px;
+        height: 380px;
+        bottom: -160px;
+        left: -80px;
+        background: rgba(34, 211, 238, 0.16);
+      }
+      .glow-c {
+        width: 300px;
+        height: 300px;
+        top: 160px;
+        right: -110px;
+        background: rgba(192, 132, 252, 0.22);
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, black 30%, transparent 78%);
+      }
+      .row {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-weight: 700;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      .mono-badge {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: linear-gradient(140deg, #67e8f9 0%, #818cf8 55%, #c084fc 100%);
+        color: #05060f;
+        font-family: "Sora", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        box-shadow: 0 0 32px rgba(129, 140, 248, 0.45);
+      }
+      .brand em {
+        color: #67e8f9;
+        font-style: normal;
+      }
+      .open-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 16px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 13px;
+        color: #cbd5e1;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #34d399;
+        box-shadow: 0 0 10px rgba(52, 211, 153, 0.9);
+      }
+      .hero {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr 348px;
+        align-items: center;
+        gap: 48px;
+        margin-top: 8px;
+      }
+      .eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 15px;
+        color: #67e8f9;
+        letter-spacing: 0.02em;
+      }
+      .eyebrow span {
+        color: #818cf8;
+      }
+      h1 {
+        margin-top: 14px;
+        font-family: math, "Cambria Math", "STIX Two Math", "Segoe UI Symbol", serif;
+        font-weight: 400;
+        font-size: 64px;
+        line-height: 1.12;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        color: #f8fafc;
+      }
+      h1 em {
+        font-style: normal;
+        background: linear-gradient(100deg, #67e8f9 8%, #818cf8 55%, #d8b4fe 95%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .tagline {
+        margin-top: 18px;
+        max-width: 560px;
+        font-size: 17px;
+        line-height: 1.55;
+        color: #94a3b8;
+      }
+      .tagline strong {
+        color: #e2e8f0;
+        font-weight: 600;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 22px;
+      }
+      .chip {
+        padding: 7px 13px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.045);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: #cbd5e1;
+      }
+      .chip i {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-right: 7px;
+        border-radius: 50%;
+        background: #67e8f9;
+        vertical-align: 1px;
+      }
+      .card {
+        position: relative;
+        width: 348px;
+        height: 372px;
+      }
+      .card-blob {
+        position: absolute;
+        inset: -26px -18px -10px;
+        border-radius: 44px;
+        background:
+          radial-gradient(circle at 30% 20%, rgba(103, 232, 249, 0.35), transparent 55%),
+          radial-gradient(circle at 75% 75%, rgba(192, 132, 252, 0.35), transparent 55%),
+          linear-gradient(150deg, rgba(99, 102, 241, 0.25), rgba(15, 23, 42, 0.15));
+        filter: blur(2px);
+      }
+      .card-inner {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 30px;
+        background: rgba(8, 11, 26, 0.72);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 30px 80px -20px rgba(2, 6, 23, 0.9);
+      }
+      .avatar-wrap {
+        position: relative;
+        flex: 1;
+        border-radius: 22px;
+        overflow: hidden;
+        background: linear-gradient(160deg, #dbeafe, #bfdbfe 55%, #c7d2fe);
+      }
+      .avatar-wrap img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 42%;
+      }
+      .avatar-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 8px 5px;
+      }
+      .avatar-meta b {
+        font-size: 15px;
+        color: #f8fafc;
+      }
+      .avatar-meta span {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.5px;
+        letter-spacing: 0.14em;
+        color: #7dd3fc;
+      }
+      .float-chip {
+        position: absolute;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 11px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 999px;
+        background: rgba(10, 13, 28, 0.92);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: #e2e8f0;
+        box-shadow: 0 12px 30px -10px rgba(2, 6, 23, 0.9);
+      }
+      .float-chip i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #fbbf24;
+      }
+      .float-chip.cyan i {
+        background: #22d3ee;
+      }
+      .float-chip.violet i {
+        background: #c084fc;
+      }
+      .chip-python {
+        top: 34px;
+        left: -34px;
+      }
+      .chip-langchain {
+        top: 120px;
+        right: -30px;
+      }
+      .chip-fastapi {
+        bottom: 104px;
+        left: -44px;
+      }
+      .footer {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 20px;
+        border-top: 1px solid rgba(148, 163, 184, 0.12);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: #94a3b8;
+      }
+      .footer b {
+        color: #e2e8f0;
+        font-weight: 500;
+      }
+      .footer .sep {
+        margin: 0 10px;
+        color: #475569;
+      }
+      .footer .accent {
+        color: #67e8f9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="glow glow-c"></div>
+    <div class="grid"></div>
+
+    <div class="row">
+      <div class="brand">
+        <div class="mono-badge">A</div>
+        <span>Arbaz<em>.dev</em></span>
+      </div>
+      <div class="open-pill"><span class="dot"></span> Open to GenAI &amp; Backend roles — 2026</div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <div class="eyebrow"><span>$</span> Generative AI Engineer</div>
+        <h1>𝑨𝒍𝒍𝒂𝒃𝒂𝒌𝒂𝒔𝒉 <em>𝑨𝒓𝒃𝒂𝒛</em></h1>
+        <p class="tagline">
+          Engineer at the intersection of <strong>Generative AI</strong> and product — building
+          LLM agents, RAG pipelines and full-stack AI platforms that ship.
+        </p>
+        <div class="chips">
+          <span class="chip"><i></i>Python</span>
+          <span class="chip"><i></i>LangChain</span>
+          <span class="chip"><i></i>RAG</span>
+          <span class="chip"><i></i>FastAPI</span>
+          <span class="chip"><i></i>React</span>
+          <span class="chip"><i></i>Ollama</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-blob"></div>
+        <div class="card-inner">
+          <div class="avatar-wrap">
+            <img src="../public/avatar.jpg" alt="Allabakash Arbaz" />
+          </div>
+          <div class="avatar-meta">
+            <b style="font-family: math, 'Cambria Math', 'STIX Two Math', serif; font-weight: 400">𝑨𝒍𝒍𝒂𝒃𝒂𝒌𝒂𝒔𝒉 𝑨𝒓𝒃𝒂𝒛</b>
+            <span>GENAI · AGENTS · RAG</span>
+          </div>
+        </div>
+        <div class="float-chip chip-python"><i></i>Python</div>
+        <div class="float-chip cyan chip-langchain"><i></i>LangChain</div>
+        <div class="float-chip violet chip-fastapi"><i></i>FastAPI</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>
+        <span class="accent">◈</span> &nbsp;<b>github.com/Arbaz0212</b>
+        <span class="sep">·</span><b>linkedin.com/in/allabakasharbaz</b>
+      </div>
+      <div>5+ AI products shipped <span class="sep">·</span> 500+ copilot profiles <span class="sep">·</span> 1,000+ police personnel</div>
+    </div>
+  </body>
+</html>
